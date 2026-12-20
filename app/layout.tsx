@@ -5,8 +5,8 @@ import { getUser, getTeamForUser } from '@/lib/db/queries';
 import { SWRConfig } from 'swr';
 
 export const metadata: Metadata = {
-  title: 'Next.js SaaS Starter',
-  description: 'Get started quickly with Next.js, Postgres, and Stripe.'
+  title: 'Orbit — SaaS starter by Irfan Tanvir 91',
+  description: 'Orbit: a restyled SaaS starter with auth, teams, Stripe billing and a dashboard. Built by Irfan Tanvir 91 on nextjs/saas-starter.'
 };
 
 export const viewport: Viewport = {
@@ -25,7 +25,7 @@ export default function RootLayout({
       lang="en"
       className={`bg-white dark:bg-gray-950 text-black dark:text-white ${manrope.className}`}
     >
-      <body className="min-h-[100dvh] bg-gray-50">
+      <body className="min-h-[100dvh] bg-[#f5f8f9]">
         <SWRConfig
           value={{
             fallback: {

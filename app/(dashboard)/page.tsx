@@ -1,130 +1,219 @@
-import { Button } from '@/components/ui/button';
-import { ArrowRight, CreditCard, Database } from 'lucide-react';
+import Link from 'next/link';
+import {
+  ArrowRight,
+  ShieldCheck,
+  CreditCard,
+  Database,
+  Activity,
+  Lock,
+  Rocket,
+  Users,
+  Sparkles
+} from 'lucide-react';
 import { Terminal } from './terminal';
+
+const features = [
+  {
+    icon: ShieldCheck,
+    title: 'Auth that works',
+    text: 'Email + password sign-in with JWT cookies, protected routes and server-action validation out of the box.'
+  },
+  {
+    icon: Users,
+    title: 'Teams & roles',
+    text: 'Invite teammates with expiring links and assign Owner or Member roles without writing another line.'
+  },
+  {
+    icon: CreditCard,
+    title: 'Stripe billing',
+    text: 'Checkout, webhooks and the customer portal are wired up — subscriptions and trials just work.'
+  },
+  {
+    icon: Database,
+    title: 'Postgres + Drizzle',
+    text: 'Typed schema, migrations and seed data. Swap in any Postgres host with a single connection string.'
+  },
+  {
+    icon: Activity,
+    title: 'Activity log',
+    text: 'Every important action is recorded per team so you can see who changed what, and when.'
+  },
+  {
+    icon: Rocket,
+    title: 'Ships anywhere',
+    text: 'Standard Next.js App Router project — deploy to Vercel, a container or your own server.'
+  }
+];
+
+const steps = [
+  { n: '01', t: 'Clone & configure', d: 'Copy the repo, add your Postgres URL and Stripe test keys.' },
+  { n: '02', t: 'Run the setup', d: 'One command creates the schema, seeds a demo account and starts the app.' },
+  { n: '03', t: 'Make it yours', d: 'Swap the branding, add your product logic and go live.' }
+];
 
 export default function HomePage() {
   return (
-    <main>
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-12 lg:gap-8">
-            <div className="sm:text-center md:max-w-2xl md:mx-auto lg:col-span-6 lg:text-left">
-              <h1 className="text-4xl font-bold text-gray-900 tracking-tight sm:text-5xl md:text-6xl">
-                Build Your SaaS
-                <span className="block text-orange-500">Faster Than Ever</span>
+    <main className="bg-[#f5f8f9]">
+      {/* ---------- hero ---------- */}
+      <section className="relative overflow-hidden bg-[#0b2b38] text-white">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(245,185,66,0.38),transparent_65%)]"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-52 -left-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(92,200,255,0.22),transparent_65%)]"
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+          <div className="lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center">
+            <div className="lg:col-span-6">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold tracking-wide text-amber-200">
+                <Sparkles className="h-3.5 w-3.5" /> Orbit · restyled SaaS starter
+              </span>
+              <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl xl:text-6xl">
+                Ship your SaaS in days,{' '}
+                <span className="text-amber-400">not months.</span>
               </h1>
-              <p className="mt-3 text-base text-gray-500 sm:mt-5 sm:text-xl lg:text-lg xl:text-xl">
-                Launch your SaaS product in record time with our powerful,
-                ready-to-use template. Packed with modern technologies and
-                essential integrations.
+              <p className="mt-5 max-w-xl text-lg text-teal-100/85">
+                Auth, teams, Stripe billing, a Postgres schema and an activity log — already built,
+                already connected. You bring the idea; Orbit handles the boilerplate.
               </p>
-              <div className="mt-8 sm:max-w-lg sm:mx-auto sm:text-center lg:text-left lg:mx-0">
-                <a
-                  href="https://vercel.com/templates/next.js/next-js-saas-starter"
-                  target="_blank"
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/sign-up"
+                  className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-base font-bold text-[#0b2b38] shadow-lg shadow-amber-400/20 transition hover:bg-amber-300"
                 >
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="text-lg rounded-full"
-                  >
-                    Deploy your own
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </a>
+                  Start free <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/pricing"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-base font-semibold text-white transition hover:bg-white/10"
+                >
+                  See pricing
+                </Link>
               </div>
+              <p className="mt-4 text-xs text-teal-100/60">
+                No credit card required · 7-day free trial on paid plans
+              </p>
             </div>
-            <div className="mt-12 relative sm:max-w-lg sm:mx-auto lg:mt-0 lg:max-w-none lg:mx-0 lg:col-span-6 lg:flex lg:items-center">
+            <div className="mt-12 lg:mt-0 lg:col-span-6">
               <Terminal />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-white w-full">
+      {/* ---------- features ---------- */}
+      <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-3 lg:gap-8">
-            <div>
-              <div className="flex items-center justify-center h-12 w-12 rounded-md bg-orange-500 text-white">
-                <svg viewBox="0 0 24 24" className="h-6 w-6">
-                  <path
-                    fill="currentColor"
-                    d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"
-                  />
-                </svg>
-              </div>
-              <div className="mt-5">
-                <h2 className="text-lg font-medium text-gray-900">
-                  Next.js and React
-                </h2>
-                <p className="mt-2 text-base text-gray-500">
-                  Leverage the power of modern web technologies for optimal
-                  performance and developer experience.
-                </p>
-              </div>
-            </div>
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-700">
+              Everything included
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+              The boring parts, already done.
+            </h2>
+            <p className="mt-3 text-lg text-gray-600">
+              Six pieces every SaaS needs on day one — wired together, typed end to end and ready
+              for your product.
+            </p>
+          </div>
 
-            <div className="mt-10 lg:mt-0">
-              <div className="flex items-center justify-center h-12 w-12 rounded-md bg-orange-500 text-white">
-                <Database className="h-6 w-6" />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map(({ icon: Icon, title, text }) => (
+              <div
+                key={title}
+                className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md"
+              >
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0f4051] text-amber-300">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 text-lg font-bold text-gray-900">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-600">{text}</p>
               </div>
-              <div className="mt-5">
-                <h2 className="text-lg font-medium text-gray-900">
-                  Postgres and Drizzle ORM
-                </h2>
-                <p className="mt-2 text-base text-gray-500">
-                  Robust database solution with an intuitive ORM for efficient
-                  data management and scalability.
-                </p>
-              </div>
-            </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            <div className="mt-10 lg:mt-0">
-              <div className="flex items-center justify-center h-12 w-12 rounded-md bg-orange-500 text-white">
-                <CreditCard className="h-6 w-6" />
-              </div>
-              <div className="mt-5">
-                <h2 className="text-lg font-medium text-gray-900">
-                  Stripe Integration
-                </h2>
-                <p className="mt-2 text-base text-gray-500">
-                  Seamless payment processing and subscription management with
-                  industry-leading Stripe integration.
-                </p>
-              </div>
+      {/* ---------- how it works ---------- */}
+      <section className="pb-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl bg-white border border-gray-200 p-8 sm:p-10 shadow-sm">
+            <div className="grid gap-8 lg:grid-cols-3">
+              {steps.map((s) => (
+                <div key={s.n}>
+                  <div className="text-4xl font-extrabold tracking-tight text-amber-500/80">
+                    {s.n}
+                  </div>
+                  <h3 className="mt-2 text-lg font-bold text-gray-900">{s.t}</h3>
+                  <p className="mt-1 text-sm text-gray-600">{s.d}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-gray-50">
+      {/* ---------- cta ---------- */}
+      <section className="pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-center">
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-                Ready to launch your SaaS?
-              </h2>
-              <p className="mt-3 max-w-3xl text-lg text-gray-500">
-                Our template provides everything you need to get your SaaS up
-                and running quickly. Don't waste time on boilerplate - focus on
-                what makes your product unique.
-              </p>
-            </div>
-            <div className="mt-8 lg:mt-0 flex justify-center lg:justify-end">
-              <a href="https://github.com/nextjs/saas-starter" target="_blank">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="text-lg rounded-full"
+          <div className="relative overflow-hidden rounded-3xl bg-[#0f4051] px-8 py-12 sm:px-12 sm:py-14 text-white">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(245,185,66,0.45),transparent_65%)]"
+            />
+            <div className="relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+              <div>
+                <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                  Ready to orbit?
+                </h2>
+                <p className="mt-2 max-w-xl text-teal-100/80">
+                  Create an account, invite your team and connect Stripe in an afternoon.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/sign-up"
+                  className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 font-bold text-[#0b2b38] transition hover:bg-amber-300"
                 >
-                  View the code
-                  <ArrowRight className="ml-3 h-6 w-6" />
-                </Button>
-              </a>
+                  Create your account <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a
+                  href="https://github.com/nextjs/saas-starter"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
+                >
+                  <Lock className="h-4 w-4" /> Original source
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* ---------- footer ---------- */}
+      <footer className="border-t border-gray-200 bg-white py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-gray-500">
+          <span>
+            <strong className="text-[#0f4051]">Orbit</strong> — restyled &amp; extended by{' '}
+            <strong className="text-gray-800">Irfan Tanvir 91</strong>
+          </span>
+          <span>
+            Based on{' '}
+            <a
+              className="underline hover:text-gray-800"
+              href="https://github.com/nextjs/saas-starter"
+              target="_blank"
+              rel="noreferrer"
+            >
+              nextjs/saas-starter
+            </a>{' '}
+            (MIT)
+          </span>
+        </div>
+      </footer>
     </main>
   );
 }

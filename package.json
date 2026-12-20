@@ -1,5 +1,8 @@
 {
+  "name": "orbit-saas-starter",
+  "version": "1.0.0",
   "private": true,
+  "description": "Orbit — SaaS starter restyled by Irfan Tanvir 91 (based on nextjs/saas-starter, MIT).",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
